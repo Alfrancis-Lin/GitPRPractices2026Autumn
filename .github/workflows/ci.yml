@@ -48,6 +48,15 @@ jobs:
           persist-credentials: false
       - name: Build both tools and validate homework
         run: make -j2 all check
+      - name: Upload built executables
+        uses: actions/upload-artifact@v7
+        with:
+          name: homework-binaries-ubuntu-24.04
+          path: |
+            build/checker
+            build/hash-viewer
+          retention-days: 14
+          if-no-files-found: error
 
   format:
     name: Clang format
